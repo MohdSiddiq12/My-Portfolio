@@ -475,3 +475,52 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 body.light-mode .btn-primary,body.light-mode .btn-primary:visited,body.light-mode .btn-primary:hover{color:#fff}
 .social-link,.social-link:visited,.project-link,.project-link:visited{color:var(--link-color)}
 .social-link:hover,.project-link:hover{color:var(--accent)}
+
+
+/* ===== Responsive scale-up (approved 24 Dec 2026): desktop showcase, mobile unchanged ===== */
+body{background:radial-gradient(1100px 560px at 85% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(900px 520px at -10% 30%,rgba(56,189,248,.07),transparent 55%),var(--background-color)}
+body.light-mode{background:radial-gradient(1100px 560px at 85% -10%,rgba(37,99,235,.08),transparent 60%),var(--background-color)}
+.container{max-width:1200px;padding:3rem clamp(1.25rem,4vw,3rem)}
+h1.name-title{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05}
+.role-title{font-size:clamp(1.05rem,2vw,1.35rem)}
+.hero-hook{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.35;max-width:26em}
+.hero-actions .btn{padding:.7rem 1.35rem;font-size:1.02rem}
+.about-section>p{max-width:72ch}
+.achievements ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1rem}
+.achievements li{margin:0;padding:1.1rem 1.2rem;border:1px solid var(--border-color);border-radius:12px;background:var(--background-color)}
+.projects-section,.skills-section{display:grid;gap:1.25rem}
+.projects-section>h2,.skills-section>h2{margin-bottom:0}
+.project-card{margin-bottom:0;height:100%;box-sizing:border-box}
+.skill-category{margin-bottom:0;padding:1.25rem;border:1px solid var(--border-color);border-radius:16px;background:var(--card-background);box-shadow:0 10px 30px var(--shadow-color)}
+@media (min-width:768px){
+  body{font-size:17px}
+  h2{font-size:2.1rem}
+  .achievements ul{grid-template-columns:repeat(3,1fr)}
+  .skills-section{grid-template-columns:repeat(2,1fr)}
+  .skills-section>h2{grid-column:1/-1}
+  .intro-text{font-size:1.3rem}
+}
+@media (min-width:1024px){
+  body{font-size:18px}
+  header{margin-bottom:4.5rem}
+  section{margin-bottom:5rem}
+  .projects-section{grid-template-columns:repeat(2,1fr)}
+  .projects-section>h2,.project-featured{grid-column:1/-1}
+  .project-featured{padding:2.25rem}
+  .project-featured h3{font-size:1.9rem}
+  .project-featured p{max-width:78ch}
+  .experience-item{display:grid;grid-template-columns:240px 1fr;grid-template-areas:"title list" "period list";column-gap:2.5rem;padding:1.75rem;border:1px solid var(--border-color);border-radius:16px;background:var(--card-background);box-shadow:0 10px 30px var(--shadow-color)}
+  .experience-item .title{grid-area:title}
+  .experience-item .period{grid-area:period;align-self:start}
+  .experience-item .experience-list{grid-area:list;margin-top:0}
+}
+@media (min-width:1440px){
+  .container{padding-top:4rem}
+  h2{font-size:2.35rem}
+}
+@media (max-width:767px){
+  .container{padding:1.5rem 1.25rem}
+  h1.name-title{font-size:2.35rem}
+  .hero-actions .btn{padding:.6rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.project-card,.chip,.btn{transition:none}.project-card:hover,.chip:hover,.btn:hover{transform:none}}
