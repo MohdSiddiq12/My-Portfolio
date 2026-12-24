@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
          * @returns {string} 'dark' or 'light'
          */
         function getSavedTheme() {
-            return localStorage.getItem('theme') || 'light';
+            return localStorage.getItem('theme') || 'dark';
         }
         
         /**
@@ -28,11 +28,8 @@ document.addEventListener('DOMContentLoaded', function() {
          * @param {string} theme - 'dark' or 'light'
          */
         function applyTheme(theme) {
-            if (theme === 'dark') {
-                document.body.classList.add('dark-mode');
-            } else {
-                document.body.classList.remove('dark-mode');
-            }
+            document.body.classList.toggle('dark-mode', theme === 'dark');
+            document.body.classList.toggle('light-mode', theme !== 'dark');
         }
         
         /**
@@ -49,13 +46,10 @@ document.addEventListener('DOMContentLoaded', function() {
         function toggleTheme() {
             const isDarkMode = document.body.classList.contains('dark-mode');
             
-            if (isDarkMode) {
-                document.body.classList.remove('dark-mode');
-                saveTheme('light');
-            } else {
-                document.body.classList.add('dark-mode');
-                saveTheme('dark');
-            }
+            const next = isDarkMode ? 'light' : 'dark';
+            document.body.classList.toggle('dark-mode', next === 'dark');
+            document.body.classList.toggle('light-mode', next !== 'dark');
+            saveTheme(next);
             
             updateAriaLabel();
         }
@@ -177,3 +171,14 @@ console.log('✓ Smooth scrolling: Active');
 console.log('✓ Project animations: Active');
 console.log('✓ Download button effects: Active');
 console.log('✓ Dark mode toggle: Active');
+
+// Reveal-on-scroll animations (Dec 2026 refresh)
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
