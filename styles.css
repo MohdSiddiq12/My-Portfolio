@@ -462,13 +462,16 @@ body{background:radial-gradient(900px 500px at 80% -10%,rgba(56,189,248,.14),tra
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
-/* ===== Mail / contact section ===== */
-.mail-card{background:var(--card-background);border:1px solid var(--border-color);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 10px 30px var(--shadow-color);text-align:center;transition:transform .25s ease,border-color .25s ease}
-.mail-card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.mail-intro{color:var(--secondary-text);margin:0 auto 1.25rem;max-width:32rem;line-height:1.6}
-.mail-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.6rem;border-radius:999px;background:var(--accent);color:#06121f;font-weight:700;text-decoration:none;word-break:break-all;transition:transform .2s ease,box-shadow .2s ease}
-.mail-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 32px rgba(56,189,248,.35)}
-.mail-btn:active{transform:translateY(0) scale(.99)}
-.mail-icon{flex:none;transition:transform .3s ease}
-.mail-btn:hover .mail-icon{transform:rotate(-8deg) scale(1.12)}
-@media (prefers-reduced-motion:reduce){.mail-card,.mail-btn,.mail-icon{transition:none}.mail-card:hover,.mail-btn:hover,.mail-btn:hover .mail-icon{transform:none}}
+/* ===== Link consistency: no default browser blue/purple anywhere ===== */
+a{color:var(--link-color);text-decoration:none;transition:color .2s ease}
+a:visited{color:var(--link-color)}
+a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.main-nav a,.main-nav a:visited,.download-btn,.download-btn:visited{color:var(--text-color);text-decoration:none}
+.main-nav a:hover,.download-btn:hover{color:var(--accent);text-decoration:none}
+.btn,.btn:visited{color:var(--text-color);text-decoration:none}
+.btn:hover{color:var(--heading-color);text-decoration:none}
+.btn-primary,.btn-primary:visited,.btn-primary:hover{color:#06121f;text-decoration:none}
+body.light-mode .btn-primary,body.light-mode .btn-primary:visited,body.light-mode .btn-primary:hover{color:#fff}
+.social-link,.social-link:visited,.project-link,.project-link:visited{color:var(--link-color)}
+.social-link:hover,.project-link:hover{color:var(--accent)}
