@@ -340,26 +340,6 @@ li {
   margin-top: 0;
 }
 
-/* ===================================
-   CONTACT SECTION
-   =================================== */
-.contact {
-  margin: 2.5rem 0;
-  font-size: 1.1rem;
-}
-
-.social-link {
-  color: var(--link-color);
-  text-decoration: none;
-  font-weight: 500;
-  margin: 0 0.75rem;
-  transition: color 0.2s ease;
-}
-
-.social-link:hover {
-  text-decoration: underline;
-}
-
 .project-link {
   display: inline-block;
   color: var(--link-color);
@@ -473,8 +453,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .btn:hover{color:var(--heading-color);text-decoration:none}
 .btn-primary,.btn-primary:visited,.btn-primary:hover{color:#06121f;text-decoration:none}
 body.light-mode .btn-primary,body.light-mode .btn-primary:visited,body.light-mode .btn-primary:hover{color:#fff}
-.social-link,.social-link:visited,.project-link,.project-link:visited{color:var(--link-color)}
-.social-link:hover,.project-link:hover{color:var(--accent)}
+.project-link,.project-link:visited{color:var(--link-color)}
+.project-link:hover{color:var(--accent)}
 
 
 /* ===== Responsive scale-up (approved 24 Dec 2026): desktop showcase, mobile unchanged ===== */
